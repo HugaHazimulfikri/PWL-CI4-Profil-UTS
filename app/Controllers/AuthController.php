@@ -21,7 +21,7 @@ class AuthController extends BaseController
             // Data user statis sesuai kebutuhan profil
             $dataUser = [
                 'username' => 'Huga', 
-                'password' => '202cb962ac59075b964b07152d234b70', // password: 123 /
+                'password' => '202cb962ac59075b964b07152d234b70', // password: 123
                 'role'     => 'admin',
                 'email'    => '111202415949@mhs.dinus.ac.id'
             ]; 
