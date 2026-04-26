@@ -15,7 +15,7 @@
                 <i class="bi bi-cart-check"></i>
                 <span>Keranjang</span>
             </a>
-        </li><!-- End Keranjang Nav --> 
+        </li><!-- End Keranjang Nav -->
         
         <?php
           if (session()->get('role') == 'admin') {
@@ -25,7 +25,14 @@
                 <span>Produk</span>
             </a>
         </li><!-- End Produk Nav --> 
-      <?php
-        }
-      ?>
+        <?php
+          }
+        ?>
+
+        <li class="nav-item">
+            <a class="nav-link <?= (uri_string() == 'profile') ? "" : "collapsed" ?>" href="<?= base_url('profile') ?>">
+                <i class="bi bi-person"></i>
+                <span>Profile</span>
+            </a>
+        </li><!-- End Profil Nav -->
 </aside><!-- End Sidebar-->
