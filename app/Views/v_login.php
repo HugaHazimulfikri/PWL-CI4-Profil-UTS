@@ -3,17 +3,19 @@
 
 <?php
 $username = [
-    'name'  => 'username',
-    'id'    => 'username',
-    'class' => 'form-control',
-    'required' => 'required'
+    'name'      => 'username',
+    'id'        => 'username',
+    'class'     => 'form-control',
+    'required'  => true,
+    'minlength' => 6
 ];
 
 $password = [
-    'name'  => 'password',
-    'id'    => 'password',
-    'class' => 'form-control',
-    'required' => 'required'
+    'name'      => 'password',
+    'id'        => 'password',
+    'class'     => 'form-control',
+    'required'  => true,
+    'minlength' => 7
 ];
 ?>
 
