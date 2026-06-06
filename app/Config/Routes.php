@@ -13,5 +13,6 @@ $routes->post('login', 'AuthController::login');
 $routes->get('logout', 'AuthController::logout');
 
 $routes->get('produk', 'ProdukController::index', ['filter' => 'auth']);
+$routes->get('produk/download', 'ProdukController::download', ['filter' => 'auth']);
 $routes->get('keranjang', 'TransaksiController::index', ['filter' => 'auth']);
 $routes->get('/profile', 'Profile::index', ['filter' => 'auth']);
