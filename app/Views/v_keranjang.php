@@ -29,35 +29,28 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>
-                                        <span class="fw-bold">Sepatu Sneakers</span><br>
-                                        <small class="text-muted">Kategori: Fashion</small>
-                                    </td>
-                                    <td>Rp 250.000</td>
-                                    <td>
-                                        <input type="number" class="form-control form-control-sm" value="1" min="1" style="width: 70px;">
-                                    </td>
-                                    <td class="text-center">Rp 250.000</td>
-                                    <td class="text-center">
-                                        <button class="btn btn-danger btn-sm" title="Hapus Item"><i class="bi bi-trash"></i></button>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>
-                                        <span class="fw-bold">Tas Ransel</span><br>
-                                        <small class="text-muted">Kategori: Aksesoris</small>
-                                    </td>
-                                    <td>Rp 150.000</td>
-                                    <td>
-                                        <input type="number" class="form-control form-control-sm" value="2" min="1" style="width: 70px;">
-                                    </td>
-                                    <td class="text-center">Rp 300.000</td>
-                                    <td class="text-center">
-                                        <button class="btn btn-danger btn-sm" title="Hapus Item"><i class="bi bi-trash"></i></button>
-                                    </td>
-                                </tr>
+                                <?php if (!empty($cartItems)) : ?>
+                                    <?php foreach ($cartItems as $item) : ?>
+                                        <tr>
+                                            <td>
+                                                <span class="fw-bold"><?= esc($item['name']) ?></span><br>
+                                                <small class="text-muted">Berat: <?= esc($item['weight']) ?> gram</small>
+                                            </td>
+                                            <td>Rp <?= number_format($item['price'], 0, ',', '.') ?></td>
+                                            <td>
+                                                <?= esc($item['qty']) ?>
+                                            </td>
+                                            <td class="text-center">Rp <?= number_format($item['subtotal'], 0, ',', '.') ?></td>
+                                            <td class="text-center">
+                                                <span class="badge bg-info">Ready to order</span>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                <?php else : ?>
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted py-4">Keranjang belanja Anda kosong.</td>
+                                    </tr>
+                                <?php endif; ?>
                             </tbody>
                         </table>
                     </div>
@@ -73,7 +66,7 @@
                     
                     <div class="d-flex justify-content-between mb-2">
                         <span>Subtotal</span>
-                        <strong>Rp 550.000</strong>
+                        <strong>Rp <?= number_format($total, 0, ',', '.') ?></strong>
                     </div>
                     <div class="d-flex justify-content-between mb-2">
                         <span>Diskon</span>
@@ -82,13 +75,19 @@
                     <hr>
                     <div class="d-flex justify-content-between mb-3 align-items-center">
                         <span class="fw-bold">Total Harga</span>
-                        <strong class="fs-5 text-primary">Rp 550.000</strong>
+                        <strong class="fs-5 text-primary">Rp <?= number_format($total, 0, ',', '.') ?></strong>
                     </div>
                     
                     <div class="d-grid gap-2 mt-3">
-                        <button class="btn btn-success">
-                            <i class="bi bi-check-circle"></i> Lanjut Checkout
-                        </button>
+                        <?php if (!empty($cartItems)) : ?>
+                            <a href="<?= base_url('checkout') ?>" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Lanjut Checkout
+                            </a>
+                        <?php else : ?>
+                            <button class="btn btn-success" disabled>
+                                <i class="bi bi-check-circle"></i> Lanjut Checkout
+                            </button>
+                        <?php endif; ?>
                         <a href="<?= base_url('produk') ?>" class="btn btn-outline-secondary">
                             <i class="bi bi-arrow-left"></i> Belanja Lagi
                         </a>
