@@ -1,0 +1,3 @@
+### Search Destination by keyword
+GET http://localhost:8080/ajax/destinations?search=semarang
+Accept: application/json

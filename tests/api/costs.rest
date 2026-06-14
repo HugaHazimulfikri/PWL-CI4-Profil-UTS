@@ -1,0 +1,3 @@
+### Calculate Shipping Cost
+GET http://localhost:8080/ajax/costs?destination=65005&weight=1000&courier=jne
+Accept: application/json
