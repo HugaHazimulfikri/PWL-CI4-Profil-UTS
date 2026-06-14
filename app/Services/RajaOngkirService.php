@@ -13,7 +13,7 @@ class RajaOngkirService
         $this->apiKey = env('RAJAONGKIR_API_KEY');
         $this->baseUrl = env('RAJAONGKIR_BASE_URL');
         $this->client = \Config\Services::curlrequest([
-            'base_URI' => $this->baseUrl,
+            'baseURI' => $this->baseUrl,
             'headers' => [
                 'key' => $this->apiKey,
                 'Accept' => 'application/json'
