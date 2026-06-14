@@ -10,6 +10,7 @@ use Dompdf\Dompdf;
 class ProdukController extends BaseController
 {
     protected $productModel;
+    protected $helpers = ['form'];
 
     public function __construct()
     {
@@ -18,9 +19,72 @@ class ProdukController extends BaseController
 
     public function index()
     {
-        return view('v_produk', [
+        return view('produk/index', [
             'products' => $this->productModel->findAll()
         ]);
+    }
+
+    public function create()
+    {
+        $dataFoto = $this->request->getFile('foto');
+
+        $dataForm = [
+            'nama' => $this->request->getPost('nama'),
+            'harga' => $this->request->getPost('harga'),
+            'jumlah' => $this->request->getPost('jumlah') 
+        ];
+
+        if ($dataFoto && $dataFoto->isValid()) {
+            $fileName = $dataFoto->getRandomName(); 
+            $dataFoto->move('img/', $fileName);
+            
+            $dataForm['foto'] = $fileName;
+        }
+
+        $this->productModel->insert($dataForm);
+
+        return redirect()->to(base_url('produk'))->with('success', 'Data Berhasil Ditambah');
+    }
+
+    public function edit($id)
+    {
+        $dataProduk = $this->productModel->find($id);
+
+        $dataForm = [
+            'nama' => $this->request->getPost('nama'),
+            'harga' => $this->request->getPost('harga'),
+            'jumlah' => $this->request->getPost('jumlah') 
+        ];
+
+        if ($this->request->getPost('check') == 1) {
+            if ($dataProduk && $dataProduk['foto'] != '' && file_exists("img/" . $dataProduk['foto'])) {
+                unlink("img/" . $dataProduk['foto']);
+            }
+
+            $dataFoto = $this->request->getFile('foto');
+
+            if ($dataFoto && $dataFoto->isValid()) {
+                $fileName = $dataFoto->getRandomName();
+                $dataFoto->move('img/', $fileName);
+                
+                $dataForm['foto'] = $fileName;
+            }
+        }
+
+        $this->productModel->update($id, $dataForm);
+
+        return redirect()->to(base_url('produk'))->with('success', 'Data Berhasil Diubah');
+    }
+
+    public function delete($id)
+    {
+        $dataProduk = $this->productModel->find($id);
+        if ($dataProduk && $dataProduk['foto'] != '' && file_exists("img/" . $dataProduk['foto'])) {
+            unlink("img/" . $dataProduk['foto']);
+        }
+        $this->productModel->delete($id);
+
+        return redirect()->to(base_url('produk'))->with('success', 'Data Berhasil Dihapus');
     }
 
     public function download()
