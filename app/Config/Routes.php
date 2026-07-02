@@ -29,3 +29,8 @@ $routes->get('ajax/destinations', 'TransaksiController::destinations', ['filter'
 $routes->get('ajax/costs', 'TransaksiController::costs', ['filter' => 'auth']);
 $routes->post('buy', 'TransaksiController::buy', ['filter' => 'auth']);
 $routes->get('profile', 'Profile::index', ['filter' => 'auth']);
+$routes->get('history', 'TransaksiController::history', ['filter' => 'auth']);
+
+// REST API Routes
+$routes->resource('api/products', ['controller' => 'Api\ProductController']);
+$routes->get('api/transactions', 'Api\TransaksiController::index');

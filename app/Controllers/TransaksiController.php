@@ -166,4 +166,23 @@ class TransaksiController extends BaseController
             return redirect()->back()->withInput()->with('failed', 'Error: ' . $e->getMessage());
         }
     }
+
+    public function history()
+    {
+        $username = session()->get('username');
+
+        $transactionModel = new TransactionModel();
+        $transactionDetailModel = new TransactionDetailModel();
+
+        $transactions = $transactionModel->where('username', $username)->findAll();
+        $transactionIds = array_column($transactions, 'id');
+        $products = $transactionDetailModel->getProductsByTransactionIds($transactionIds);
+
+        $data = [
+            'username'     => $username,
+            'transactions' => $transactions,
+            'products'     => $products,
+        ];
+        return view('v_history', $data);
+    }
 }

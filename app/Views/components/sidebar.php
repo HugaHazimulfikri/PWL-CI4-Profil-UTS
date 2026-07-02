@@ -20,14 +20,22 @@
         <?php
           if (session()->get('role') == 'admin') {
           ?>
-            <a class="nav-link <?php echo (uri_string() == 'produk') ? "" : "collapsed" ?>" href="produk">
-                <i class="bi bi-receipt"></i>
-                <span>Produk</span>
-            </a>
-        </li><!-- End Produk Nav --> 
+            <li class="nav-item">
+                <a class="nav-link <?php echo (uri_string() == 'produk') ? "" : "collapsed" ?>" href="produk">
+                    <i class="bi bi-receipt"></i>
+                    <span>Produk</span>
+                </a>
+            </li><!-- End Produk Nav --> 
         <?php
           }
         ?>
+
+        <li class="nav-item">
+            <a class="nav-link <?= (uri_string() == 'history') ? "" : "collapsed" ?>" href="<?= base_url('history') ?>">
+                <i class="bi bi-clock-history"></i>
+                <span>History</span>
+            </a>
+        </li><!-- End History Nav -->
 
         <li class="nav-item">
             <a class="nav-link <?= (uri_string() == 'profile') ? "" : "collapsed" ?>" href="<?= base_url('profile') ?>">
@@ -35,4 +43,5 @@
                 <span>Profile</span>
             </a>
         </li><!-- End Profil Nav -->
+    </ul>
 </aside><!-- End Sidebar-->
